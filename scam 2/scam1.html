@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Shield Landing Page</title>
+    <link rel="stylesheet" href="scam1.css">
+    <script src="scam1.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" id="nav-logo-home">
+                <span class="logo-icon">🛡️</span>FraudShield
+            </a>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-link anchor-link" data-target="features-sec">Features</a>
+                <a href="#" class="nav-link anchor-link" data-target="process-sec">How It Works</a>
+                <a href="#" class="nav-link view-trigger" data-view="register-view">Create Account</a>
+                <a href="#" class="nav-link view-trigger" data-view="login-view">Login</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="portal-dropdown">
+                    <button class="portal-btn user-portal-btn">
+                        User Portal <span class="dropdown-caret">▼</span>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="#" class="view-trigger" data-view="user-view" data-action="scan">Scan Link</a>
+                        <a href="#" class="view-trigger" data-view="profile-view" data-action="profile">My Profile</a>
+                        <a href="#" class="view-trigger" data-view="user-view" data-action="logs">My Risk Log</a>
+                    </div>
+                </div>
+
+                <div class="portal-dropdown">
+                    <button class="portal-btn admin-portal-btn">
+                        Admin Console <span class="dropdown-caret">▼</span>
+                    </button>
+                    <div class="dropdown-menu admin-menu">
+                        <a href="#" class="view-trigger" data-view="admin-view" data-action="analytics">Global Analytics</a>
+                        <a href="#" class="view-trigger" data-view="admin-view" data-action="flags">Flagged Content</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-wrapper app-view active-view" id="landing-view">
+
+        <section class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Don’t get scammed. <br>
+                    <span class="highlight-text">Check it first.</span>
+                </h1>
+                
+                <p class="hero-description">
+                    Fraud Shield is your AI safety net for the internet. 
+                    Paste a suspicious link, message, or payment request below — get a risk score instantly.
+                </p>
+
+                <div class="scanner-box">
+                    <div class="scanner-input-wrapper">
+                        <input type="text" id="scanner-input" placeholder="Paste URL link, message text, or crypto wallet code here...">
+                        <button id="scanner-submit-btn">Analyze Screen</button>
+                    </div>
+
+                    <div class="scenario-grid" aria-label="Interactive scan demos">
+                        <button class="scenario-chip" data-scenario="safe">✅ Safe bank login</button>
+                        <button class="scenario-chip" data-scenario="suspicious">⚠️ Urgent payment alert</button>
+                        <button class="scenario-chip" data-scenario="danger">🚨 Prize scam lure</button>
+                        <button class="scenario-chip" data-scenario="otp">📲 OTP phishing message</button>
+                    </div>
+
+                    <div class="scanner-result-panel hidden" id="scanner-result">
+                        <div class="result-header">
+                            <span class="result-label">AI Analysis Verdict:</span>
+                            <span class="result-status-text" id="verdict-status">Processing...</span>
+                        </div>
+                        <div class="metric-row">
+                            <div class="progress-bar-container">
+                                <div class="progress-fill" id="verdict-progress"></div>
+                            </div>
+                            <div class="risk-badge" id="verdict-score">0% Risk</div>
+                        </div>
+                        <p class="verdict-explanation" id="verdict-desc">Analyzing patterns, social heuristics, and metadata indicators...</p>
+                        <div class="analysis-breakdown" id="analysis-breakdown"></div>
+                        <ul class="analysis-list" id="analysis-list"></ul>
+                    </div>
+                </div>
+
+                <div class="features-row">
+                    <div class="feature-item"><span class="icon-shield">🛡️</span> Real-time analysis</div>
+                    <div class="feature-item"><span class="icon-shield">🛡️</span> Beginner-friendly</div>
+                    <div class="feature-item"><span class="icon-shield">🛡️</span> Always private</div>
+                </div>
+            </div>
+
+            <div class="hero-image-container">
+                <img src="https://i.pinimg.com/736x/54/19/48/5419484ad27a28cf36b9fd55e3844623.jpg" alt="Fraud Shield Security Graphic" class="hero-image">
+            </div>
+        </section>
+
+        <section class="features-section" id="features-sec">
+            <div class="features-header">
+                <h2 class="section-title">Built for people new to the internet</h2>
+                <p class="section-subtitle">Four AI capabilities working together to keep your money and identity safe.</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="feature-card">
+                    <div class="card-icon-wrapper"><span class="card-icon">🔗</span></div>
+                    <h3 class="card-title">Phishing link detection</h3>
+                    <p class="card-text">Catches lookalike domains, suspicious shorteners and fake login pages before you click.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="card-icon-wrapper"><span class="card-icon">💬</span></div>
+                    <h3 class="card-title">Scam message analysis</h3>
+                    <p class="card-text">Spots impersonation, urgency tricks, OTP scams and fake payment requests.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="card-icon-wrapper"><span class="card-icon">🛡️</span></div>
+                    <h3 class="card-title">Behavioural risk score</h3>
+                    <p class="card-text">AI weighs dozens of signals to give a 0–100 risk score you can act on instantly.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="card-icon-wrapper"><span class="card-icon">📖</span></div>
+                    <h3 class="card-title">Plain-English coaching</h3>
+                    <p class="card-text">Every result explains the why — so you learn to spot the next scam yourself.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="learning-section" id="learning-sec">
+            <div class="learning-header">
+                <h2 class="section-title">Safety Academy</h2>
+                <p class="section-subtitle">Short reminders that help first-time users recognize fraud before they click.</p>
+            </div>
+
+            <div class="learning-grid">
+                <article class="learning-card">
+                    <span class="learning-badge warning">Urgency trap</span>
+                    <h3 class="learning-title">Banks never rush you</h3>
+                    <p class="learning-text">If a message says “act now” or “your account will close,” pause and verify through official channels.</p>
+                </article>
+
+                <article class="learning-card">
+                    <span class="learning-badge danger">QR trick</span>
+                    <h3 class="learning-title">Reward QR codes are usually bait</h3>
+                    <p class="learning-text">A QR code promising prizes, refunds, or extra money is often a setup for hidden payment requests.</p>
+                </article>
+
+                <article class="learning-card">
+                    <span class="learning-badge safe">OTP caution</span>
+                    <h3 class="learning-title">Never share one-time codes</h3>
+                    <p class="learning-text">A real bank, company, or government body will not ask you to type an OTP into a random site.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="process-section" id="process-sec">
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <h3 class="step-title">Paste anything suspicious</h3>
+                    <p class="step-text">A link from WhatsApp, a payment request, an email — anything that feels off.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <h3 class="step-title">AI analyses in seconds</h3>
+                    <p class="step-text">Our model checks scam patterns, domain reputation and social-engineering tactics.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <h3 class="step-title">Get a clear verdict</h3>
+                    <p class="step-text">Risk score, reasons in plain English, and one safe next step you can take.</p>
+                </div>
+            </div>
+
+            <div class="cta-banner">
+                <h2 class="banner-title">Start protecting yourself in 30 seconds</h2>
+                <p class="banner-subtitle">Free to try. No card needed. Designed for people taking their first steps online.</p>
+                <button class="btn-banner" id="banner-trigger-scan">Get my Fraud Shield &rarr;</button>
+            </div>
+        </section>
+    </main>
+
+    <main class="page-wrapper app-view hidden" id="register-view">
+        <section class="login-view-shell">
+            <div class="login-common-card">
+                <div class="login-common-top">
+                    <span class="access-badge">FraudShield Account Creation</span>
+                    <h2 class="section-title">Create your account before exploring</h2>
+                    <p class="section-subtitle">FraudShield protects first-time users by making account creation the first safe step. Build your protected profile, then continue into the safety dashboard.</p>
+                </div>
+
+                <div class="login-highlight-grid">
+                    <article class="login-highlight-item">
+                        <h3>Private profile setup</h3>
+                        <p>Your account keeps your scan history and safety notes secure inside the portal.</p>
+                    </article>
+                    <article class="login-highlight-item">
+                        <h3>Built-in safety reminders</h3>
+                        <p>The app keeps phishing checks, OTP warnings, and scam coaching visible while you sign up.</p>
+                    </article>
+                </div>
+
+                <div class="login-common-list">
+                    <div class="login-tip-item">
+                        <span class="detection-item-badge safe">Tip</span>
+                        <p>Use a trusted email and a strong password before entering the dashboard.</p>
+                    </div>
+                    <div class="login-tip-item">
+                        <span class="detection-item-badge warning">Warning</span>
+                        <p>Never create a profile through unknown or copied links.</p>
+                    </div>
+                    <div class="login-tip-item">
+                        <span class="detection-item-badge danger">Alert</span>
+                        <p>If a sign-up prompt feels rushed, stop and verify the source.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="login-form-card">
+                <div class="login-form-header">
+                    <p class="section-subtitle" style="margin: 0;">Create account</p>
+                    <h2 class="panel-heading" style="margin-top: 0.5rem; font-size: 2rem;">Start secure access</h2>
+                    <p class="panel-sub" style="margin-bottom: 1.5rem;">Create a simple account first so your scans, alerts, and safety logs stay protected.</p>
+                </div>
+
+                <form class="register-form">
+                    <label class="access-field-label" for="register-name">Full name</label>
+                    <input type="text" id="register-name" class="access-input" placeholder="Your name" required>
+
+                    <label class="access-field-label" for="register-email">Email address</label>
+                    <input type="email" id="register-email" class="access-input" placeholder="name@example.com" required>
+
+                    <label class="access-field-label" for="register-password">Password</label>
+                    <input type="password" id="register-password" class="access-input" placeholder="Create password" required>
+
+                    <label class="access-field-label" for="register-confirm-password">Confirm password</label>
+                    <input type="password" id="register-confirm-password" class="access-input" placeholder="Repeat password" required>
+
+                    <button type="submit" class="btn-banner" style="width: 100%; margin-top: 0.75rem;">Create my account</button>
+                </form>
+
+                <div class="login-meta-box">
+                    <p class="mini-box-title">Already protected?</p>
+                    <p class="mini-action-copy">Use the secure sign in page if you already have an account. <a href="#" class="login-help-link view-trigger" data-view="login-view">Go to login</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main class="page-wrapper app-view hidden" id="login-view">
+        <section class="login-view-shell">
+            <div class="login-common-card">
+                <div class="login-common-top">
+                    <span class="access-badge">FraudShield Common Access</span>
+                    <h2 class="section-title">Sign in with reassurance</h2>
+                    <p class="section-subtitle">The same simple guidance used on the landing page now appears inside the login space, helping first-time users understand what to trust and what to avoid.</p>
+                </div>
+
+                <div class="login-highlight-grid">
+                    <article class="login-highlight-item">
+                        <h3>Protected login flow</h3>
+                        <p>Every sign-in entry point is designed with easy prompts, clear security cues, and familiar help text.</p>
+                    </article>
+                    <article class="login-highlight-item">
+                        <h3>Fraud coaching</h3>
+                        <p>Users are reminded that banks never ask for OTPs, fake links create urgent pressure, and real checks always provide a direct official path.</p>
+                    </article>
+                </div>
+
+                <div class="login-common-list">
+                    <div class="login-tip-item">
+                        <span class="detection-item-badge safe">Tip</span>
+                        <p>Use the official app or website link before entering any credentials.</p>
+                    </div>
+                    <div class="login-tip-item">
+                        <span class="detection-item-badge warning">Warning</span>
+                        <p>Never share OTPs, passwords, or bank details through random messages or suspicious links.</p>
+                    </div>
+                    <div class="login-tip-item">
+                        <span class="detection-item-badge danger">Alert</span>
+                        <p>If a login request feels rushed, stop and verify through a trusted channel.</p>
+                    </div>
+                </div>
+
+                <div class="login-back-actions">
+                    <button class="view-trigger btn-banner" data-view="landing-view">Back to home</button>
+                </div>
+            </div>
+
+            <div class="login-form-card">
+                <div class="login-form-header">
+                    <p class="section-subtitle" style="margin: 0;">Secure sign in</p>
+                    <h2 class="panel-heading" style="margin-top: 0.5rem; font-size: 2rem;">Welcome back</h2>
+                    <p class="panel-sub" style="margin-bottom: 1.5rem;">Use your trusted account to continue with FraudShield’s protection dashboard.</p>
+                </div>
+
+                <form class="login-form">
+                    <label class="access-field-label" for="login-email">Email address</label>
+                    <input type="email" id="login-email" class="access-input" placeholder="name@example.com">
+
+                    <label class="access-field-label" for="login-password">Password</label>
+                    <input type="password" id="login-password" class="access-input" placeholder="Enter your password">
+
+                    <div class="login-form-row">
+                        <label class="remember-me">
+                            <input type="checkbox">
+                            Keep me signed in
+                        </label>
+                        <a href="#" class="login-help-link">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="btn-banner" style="width: 100%; margin-top: 0.75rem;">Sign in securely</button>
+                </form>
+
+                <div class="login-meta-box">
+                    <p class="mini-box-title">New here?</p>
+                    <p class="mini-action-copy">Create your account first to enter the protected dashboard. <a href="#" class="login-help-link view-trigger" data-view="register-view">Create account</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main class="page-wrapper app-view hidden" id="profile-view">
+        <section class="panel-section">
+            <div class="profile-view-shell">
+                <div class="profile-view-header">
+                    <div>
+                        <p class="access-summary-label">Protected Account</p>
+                        <h2 class="panel-heading">My Profile</h2>
+                        <p class="panel-sub" style="margin-bottom: 0;">Review your account details, security habits, and current protection summary.</p>
+                    </div>
+                    <div class="profile-toolbar">
+                        <button type="button" class="btn-banner" id="profile-back-dashboard-btn">Back to dashboard</button>
+                    </div>
+                </div>
+
+                <div class="profile-top-grid">
+                    <article class="dash-card profile-overview-card">
+                        <div class="profile-avatar" id="profile-avatar">👤</div>
+                        <div class="profile-details">
+                            <p class="access-summary-label">Account holder</p>
+                            <h3 id="profile-name-display">Protected User</h3>
+                            <p class="mini-action-copy" id="profile-email-display">email@example.com</p>
+                            <p class="mini-action-copy" id="profile-member-since">Member since today</p>
+                            <span class="profile-security-badge protected" id="profile-security-pill">Protected</span>
+                        </div>
+                    </article>
+
+                    <article class="dash-card">
+                        <p class="access-summary-label">Protection summary</p>
+                        <p class="mini-action-copy" id="profile-summary-copy">Your safety profile is stable and ready for safe browsing.</p>
+                        <div class="profile-meta-list">
+                            <div class="profile-meta-item">
+                                <span class="profile-meta-label">Saved checks</span>
+                                <strong id="profile-recent-checks">0</strong>
+                            </div>
+                            <div class="profile-meta-item">
+                                <span class="profile-meta-label">Last review</span>
+                                <strong id="profile-last-review">No scans yet</strong>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="profile-stat-grid">
+                    <article class="profile-stat-tile">
+                        <span class="profile-stat-label">Scans run</span>
+                        <span class="profile-stat-value" id="profile-scan-count">0</span>
+                    </article>
+                    <article class="profile-stat-tile">
+                        <span class="profile-stat-label">Flagged alerts</span>
+                        <span class="profile-stat-value text-danger" id="profile-danger-count">0</span>
+                    </article>
+                    <article class="profile-stat-tile">
+                        <span class="profile-stat-label">Safe checks</span>
+                        <span class="profile-stat-value text-success" id="profile-safe-count">0</span>
+                    </article>
+                </div>
+
+                <div class="profile-detail-grid">
+                    <article class="dash-card">
+                        <p class="access-summary-label">Safety habits</p>
+                        <ul class="profile-detail-list" id="profile-habits-list">
+                            <li class="profile-detail-list-item"><strong>Review urgent messages</strong>Pause before responding to urgent requests or fake warnings.</li>
+                            <li class="profile-detail-list-item"><strong>Check suspicious links</strong>Look for mismatched domains, shortened URLs, and fake login prompts.</li>
+                            <li class="profile-detail-list-item"><strong>Protect OTP codes</strong>Never share one-time codes over messages or unknown pages.</li>
+                        </ul>
+                    </article>
+
+                    <article class="dash-card">
+                        <p class="access-summary-label">Recent activity</p>
+                        <ul class="profile-detail-list" id="profile-activity-list">
+                            <li class="profile-detail-list-item"><strong>No checks yet</strong>Start analyzing messages and links to build your protection timeline.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main class="page-wrapper app-view hidden" id="user-view">
+        <section class="panel-section">
+            <h2 class="panel-heading">User Protection Center</h2>
+            <p class="panel-sub">Monitor your scans, understand risk levels, and follow the safe next step with simple guidance.</p>
+
+            <div class="summary-grid">
+                <div class="dash-card summary-stat-card">
+                    <span class="stat-label">Scans run</span>
+                    <span class="stat-value" id="scan-count">0</span>
+                </div>
+                <div class="dash-card summary-stat-card">
+                    <span class="stat-label">High-risk alerts</span>
+                    <span class="stat-value text-danger" id="danger-count">0</span>
+                </div>
+                <div class="dash-card summary-stat-card">
+                    <span class="stat-label">Safe checks</span>
+                    <span class="stat-value text-success" id="safe-count">0</span>
+                </div>
+            </div>
+
+            <div class="dashboard-grid access-grid">
+                <div class="dash-card widget-large user-access-widget">
+                    <div class="access-header-row">
+                        <div>
+                            <h3>Message & Link Access Check</h3>
+                            <p>Paste a message, add a link, and review the AI-guided risk summary without leaving the protected portal.</p>
+                        </div>
+                        <span class="access-badge">Private Vault</span>
+                    </div>
+
+                    <div class="access-form-grid">
+                        <label class="access-field-label" for="user-message-input">Message content</label>
+                        <textarea id="user-message-input" class="access-textarea" rows="5" placeholder="Paste a suspicious SMS, email snippet, or urgent payment request here..."></textarea>
+
+                        <label class="access-field-label" for="user-link-input">Link or URL to check</label>
+                        <input type="text" id="user-link-input" class="access-input" placeholder="Optional: paste https:// or a shortened link here">
+                    </div>
+
+                    <div class="access-button-row">
+                        <button type="button" class="btn-banner" id="user-access-check-btn">Check message & links</button>
+                        <button type="button" class="btn-secondary-small" id="user-access-clear-btn">Clear vault</button>
+                    </div>
+
+                    <div class="access-results-card" id="user-access-results">
+                        <div class="access-summary-row">
+                            <div>
+                                <p class="access-summary-label">Latest access verdict</p>
+                                <p class="access-summary-value" id="access-summary-value">No content checked yet.</p>
+                            </div>
+                            <div class="access-risk-pill" id="access-risk-pill">0% Risk</div>
+                        </div>
+
+                        <div class="access-result-grid detection-columns">
+                            <div class="mini-access-box detection-column">
+                                <p class="mini-box-title">Message detection</p>
+                                <div class="detection-stream" id="message-detection-list">
+                                    <div class="detection-item-card neutral-item">
+                                        <span class="detection-item-badge neutral">Awaiting check</span>
+                                        <p class="detection-item-copy">No message signals detected yet.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mini-access-box detection-column">
+                                <p class="mini-box-title">Link detection</p>
+                                <div class="detection-stream" id="link-detection-list">
+                                    <div class="detection-item-card neutral-item">
+                                        <span class="detection-item-badge neutral">Awaiting check</span>
+                                        <p class="detection-item-copy">No links detected yet.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mini-access-box detection-column">
+                                <p class="mini-box-title">Pattern detection</p>
+                                <div class="detection-stream" id="pattern-detection-list">
+                                    <div class="detection-item-card neutral-item">
+                                        <span class="detection-item-badge neutral">Awaiting check</span>
+                                        <p class="detection-item-copy">No pattern signals detected yet.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mini-access-box safe-action-box">
+                            <p class="mini-box-title">Safe action</p>
+                            <p class="mini-action-copy" id="access-action-copy">Check your message and link to get safe guidance.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dash-card">
+                    <h3>Protected Message & Link Vault</h3>
+                    <p class="mini-card-copy">Saved checks stay in your local dashboard for fast review.</p>
+                    <ul class="data-list" id="user-access-history"></ul>
+                </div>
+            </div>
+            
+            <div class="dashboard-grid">
+                <div class="dash-card widget-large" id="user-scan-widget">
+                    <h3>Run Real-time Diagnostic</h3>
+                    <p>Every check updates a live protection summary, highlights risky patterns, and turns complex warning language into simple next actions.</p>
+                    <div class="insight-card">
+                        <p class="insight-heading">Latest guidance</p>
+                        <p class="insight-text" id="latest-guidance">No scan yet. Use the analyzer on the landing page to start protecting yourself.</p>
+                    </div>
+                </div>
+                <div class="dash-card">
+                    <h3>Recent Link History Log</h3>
+                    <ul class="data-list" id="user-history-log">
+                        <li><span class="text-success">✅ Example safe link</span> - Risk 4%</li>
+                        <li><span class="text-warning">⚡ Example suspicious link</span> - Risk 66%</li>
+                        <li><span class="text-danger">⚠️ Example dangerous link</span> - Risk 92%</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main class="page-wrapper app-view hidden" id="admin-view">
+        <section class="panel-section">
+            <div class="admin-header-row">
+                <div>
+                    <h2 class="panel-heading" style="color: #38b6ff;">Global System Operator Dashboard</h2>
+                    <p class="panel-sub">Manage registered users, review risk trends, and monitor active protection patterns.</p>
+                </div>
+                <div class="admin-summary-pill">Live protection data</div>
+            </div>
+
+            <div class="dashboard-grid admin-dashboard-grid">
+                <div class="dash-card admin-users-card">
+                    <div class="admin-card-heading-row">
+                        <div>
+                            <h3>Registered Users</h3>
+                            <p class="mini-card-copy">Stored accounts from the local protection portal.</p>
+                        </div>
+                        <span class="access-badge" id="admin-user-count-badge">0 users</span>
+                    </div>
+                    <div class="admin-user-list" id="admin-users-list"></div>
+                </div>
+
+                <div class="dash-card admin-chart-card">
+                    <div class="admin-card-heading-row">
+                        <div>
+                            <h3>Risk Distribution</h3>
+                            <p class="mini-card-copy">Pie chart of recent scan outcomes.</p>
+                        </div>
+                        <span class="access-badge">Live</span>
+                    </div>
+
+                    <div class="admin-chart-body">
+                        <div class="admin-chart-graphic">
+                            <svg id="admin-risk-chart" viewBox="0 0 220 220" role="img" aria-label="Risk distribution chart"></svg>
+                            <div class="admin-chart-center" id="admin-chart-center-copy">0 scans</div>
+                        </div>
+                        <div class="admin-chart-legend" id="admin-chart-legend"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dash-card">
+                    <h3>System Health Metrics</h3>
+                    <table class="metrics-table">
+                        <tr><td>API Latency State</td><td class="text-success">14ms (Optimal)</td></tr>
+                        <tr><td>Model Confidence Layer</td><td>98.4% Accuracy</td></tr>
+                        <tr><td>Ingested Threads / Sec</td><td>1,420 logs</td></tr>
+                    </table>
+                </div>
+                <div class="dash-card">
+                    <h3>Flagged Escalation Queue</h3>
+                    <ul class="data-list">
+                        <li>User #4092 appealed score (ID: #9902)</li>
+                        <li>Domain batch blacklisted (Pattern: *verify-otp*)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="scam1.js"></script>
+</body>
+</html>
